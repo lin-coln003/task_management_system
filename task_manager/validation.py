@@ -12,14 +12,21 @@ def validate_task_title(title):
     return True
 
 
-def validate_task_description(description):
-    if not isinstance(description, str):
-        raise ValueError("Invalid description")
 
-    if len(description) < 1:
-        raise ValueError("Task description cannot be empty.")
+def validate_task_description(description):
+    """Validate task description."""
+
+    if not isinstance(description, str):
+        raise ValueError("Description must be a string.")
+
+    if len(description) == 0:
+        raise ValueError("Description cannot be empty.")
+
+    if len(description) > 500:
+        raise ValueError("Description cannot exceed 500 characters.")
 
     return True
+
 
 
 def validate_due_date(due_date):
