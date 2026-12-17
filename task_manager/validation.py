@@ -1,36 +1,45 @@
 
-# validation.py
 
 from datetime import datetime
 
 
 def validate_task_title(title):
-    """Validate that the task title is not empty."""
+    """Validate task title."""
 
-    if not isinstance(title, str) or not title.strip():
-        print("Error: Task title cannot be empty.")
-        return False
+    if not isinstance(title, str):
+        raise ValueError("Task title must be a string.")
+
+    if len(title.strip()) == 0:
+        raise ValueError("Task title cannot be empty.")
 
     return True
 
 
 def validate_task_description(description):
-    """Validate that the task description is not empty."""
+    """Validate task description."""
 
-    if not isinstance(description, str) or not description.strip():
-        print("Error: Task description cannot be empty.")
-        return False
+    if not isinstance(description, str):
+        raise ValueError("Task description must be a string.")
+
+    if len(description.strip()) == 0:
+        raise ValueError("Task description cannot be empty.")
 
     return True
 
 
 def validate_due_date(due_date):
-    """Validate the due date using YYYY-MM-DD format."""
+    """Validate due date format."""
+
+    if not isinstance(due_date, str):
+        raise ValueError("Due date must be a string.")
+
+    if len(due_date.strip()) == 0:
+        raise ValueError("Due date cannot be empty.")
 
     try:
         datetime.strptime(due_date, "%Y-%m-%d")
-        return True
 
-    except (ValueError, TypeError):
-        print("Error: Invalid due date. Use YYYY-MM-DD format.")
-        return False
+    except ValueError:
+        raise ValueError("Invalid date. Use YYYY-MM-DD format.")
+
+    return True

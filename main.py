@@ -1,7 +1,6 @@
 
-# main.py
 
-# Import functions from task_manager.task_utils
+
 from task_manager.task_utils import (
     add_task,
     mark_task_as_complete,
@@ -11,7 +10,6 @@ from task_manager.task_utils import (
 )
 
 
-# Define the main function
 def main():
 
     while True:
