@@ -1,19 +1,23 @@
 
 # task_utils.py
 
+from datetime import datetime
+
+# Import validation functions
 from task_manager.validation import (
     validate_task_title,
     validate_task_description,
     validate_due_date
 )
 
-# List to store tasks
+# Define tasks list
 tasks = []
 
 
+# Implement add_task function
 def add_task(title, description, due_date):
-    """Add a new task after validating user input."""
 
+    # Validate task details
     if not validate_task_title(title):
         return
 
@@ -23,6 +27,7 @@ def add_task(title, description, due_date):
     if not validate_due_date(due_date):
         return
 
+    # Create task dictionary
     task = {
         "title": title.strip(),
         "description": description.strip(),
@@ -30,71 +35,70 @@ def add_task(title, description, due_date):
         "completed": False
     }
 
+    # Add task to the list
     tasks.append(task)
 
-    print("\nTask added successfully!")
+    print("Task added successfully!")
 
 
-def mark_task_as_complete(title):
-    """Mark a task as complete using its title."""
+# Implement mark_task_as_complete function
+def mark_task_as_complete(index, tasks=tasks):
 
-    for task in tasks:
+    try:
+        index = int(index)
 
-        if task["title"].lower() == title.lower():
-
-            if task["completed"]:
-                print("\nThis task is already completed.")
-
-            else:
-                task["completed"] = True
-                print(f"\nTask '{title}' marked as complete!")
-
+        # Use 1-based task numbering
+        if index < 1 or index > len(tasks):
+            print("Error: Invalid task number.")
             return
 
-    print("\nTask not found.")
+        # Mark selected task as complete
+        task = tasks[index - 1]
+
+        if task["completed"]:
+            print("This task is already completed.")
+        else:
+            task["completed"] = True
+            print("Task marked as complete!")
+
+    except (ValueError, TypeError):
+        print("Error: Please enter a valid task number.")
 
 
-def view_pending_tasks():
-    """Display all tasks that are not completed."""
+# Implement view_pending_tasks function
+def view_pending_tasks(tasks=tasks):
 
-    pending_tasks = [
-        task for task in tasks if not task["completed"]
-    ]
+    print("\n--- Pending Tasks ---")
 
-    if not pending_tasks:
-        print("\nNo pending tasks available.")
-        return
+    pending_found = False
 
-    print("\n========== PENDING TASKS ==========")
+    for index, task in enumerate(tasks, start=1):
 
-    for task in pending_tasks:
-        print(f"Title: {task['title']}")
-        print(f"Description: {task['description']}")
-        print(f"Due Date: {task['due_date']}")
-        print("Status: Pending")
-        print("-----------------------------------")
+        if not task["completed"]:
+            pending_found = True
+
+            print(f"\nTask Number: {index}")
+            print(f"Title: {task['title']}")
+            print(f"Description: {task['description']}")
+            print(f"Due Date: {task['due_date']}")
+            print("Status: Pending")
+
+    if not pending_found:
+        print("No pending tasks available.")
 
 
-def calculate_progress():
-    """Calculate and display task completion progress."""
+# Implement calculate_progress function
+def calculate_progress(tasks=tasks):
 
     total_tasks = len(tasks)
 
     if total_tasks == 0:
-        print("\nNo tasks available to calculate progress.")
-        return
+        progress = 0
+    else:
+        completed_tasks = sum(
+            1 for task in tasks if task["completed"]
+        )
 
-    completed_tasks = sum(
-        1 for task in tasks if task["completed"]
-    )
+        progress = (completed_tasks / total_tasks) * 100
 
-    pending_tasks = total_tasks - completed_tasks
-
-    progress = (completed_tasks / total_tasks) * 100
-
-    print("\n========== TASK PROGRESS ==========")
-    print(f"Total Tasks: {total_tasks}")
-    print(f"Completed Tasks: {completed_tasks}")
-    print(f"Pending Tasks: {pending_tasks}")
-    print(f"Completion Progress: {progress:.2f}%")
-    print("-----------------------------------")
+    return progress

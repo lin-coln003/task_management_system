@@ -1,34 +1,31 @@
 
 # main.py
 
+# Import functions from task_manager.task_utils
 from task_manager.task_utils import (
     add_task,
     mark_task_as_complete,
     view_pending_tasks,
-    calculate_progress
+    calculate_progress,
+    tasks
 )
 
 
+# Define the main function
 def main():
-
-    print("====================================")
-    print("       TASK MANAGEMENT SYSTEM")
-    print("====================================")
 
     while True:
 
-        print("\nPlease select an option:")
-        print("1. Add a Task")
+        print("\nTask Management System")
+        print("1. Add Task")
         print("2. Mark Task as Complete")
         print("3. View Pending Tasks")
-        print("4. Calculate Task Progress")
+        print("4. View Progress")
         print("5. Exit")
 
-        choice = input("\nEnter your choice: ")
+        choice = input("Enter your choice (1-5): ")
 
         if choice == "1":
-
-            print("\n--- Add New Task ---")
 
             title = input("Enter task title: ")
             description = input("Enter task description: ")
@@ -38,9 +35,18 @@ def main():
 
         elif choice == "2":
 
-            title = input("Enter the task title to complete: ")
+            if not tasks:
+                print("No tasks available.")
+            else:
+                print("\n--- All Tasks ---")
 
-            mark_task_as_complete(title)
+                for index, task in enumerate(tasks, start=1):
+                    status = "Completed" if task["completed"] else "Pending"
+                    print(f"{index}. {task['title']} - {status}")
+
+                index = input("Enter task number to complete: ")
+
+                mark_task_as_complete(index)
 
         elif choice == "3":
 
@@ -48,17 +54,18 @@ def main():
 
         elif choice == "4":
 
-            calculate_progress()
+            progress = calculate_progress(tasks)
+
+            print(f"Task Completion Progress: {progress:.2f}%")
 
         elif choice == "5":
 
-            print("\nThank you for using the Task Management System!")
-            print("Goodbye!")
+            print("Exiting the program...")
             break
 
         else:
 
-            print("\nInvalid choice. Please select between 1 and 5.")
+            print("Invalid choice. Please try again.")
 
 
 if __name__ == "__main__":
